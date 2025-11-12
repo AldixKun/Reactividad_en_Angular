@@ -1,0 +1,26 @@
+<div>
+  <h2>Posts de JSONPlaceholder</h2>
+  
+  <!-- Control Flow en lugar de *ngIf -->
+  @if (loading()) {
+    <p>Cargando posts...</p>
+  }
+  
+  @if (error()) {
+    <p>{{ error() }}</p>
+  }
+  
+  @if (!loading() && !error()) {
+   
+    
+    <!-- Control Flow en lugar de *ngFor -->
+    @for (post of filteredPosts(); track post.id) {
+      <div>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.body }}</p>
+      </div>
+    } @empty {
+      <p>No se encontraron posts</p>
+    }
+  }
+</div>

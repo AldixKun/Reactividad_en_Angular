@@ -1,0 +1,19 @@
+<div>
+  <h1>Componente Principal</h1>
+  
+  <button (click)="toggleView()">
+    {{ showAsChild ? 'Ver como navegación' : 'Ver como hijo' }}
+  </button>
+  
+  <!-- Mostrar como hijo directo -->
+  @if (showAsChild) {
+    <app-child></app-child>
+  } @else {
+    <!-- Mostrar como navegación -->
+    <nav>
+      <a routerLink="">Index</a> | 
+      <a routerLink="/child">Llamar al Child Component</a>
+    </nav>
+    <router-outlet></router-outlet>
+  }
+</div>
